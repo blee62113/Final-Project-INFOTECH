@@ -1,0 +1,169 @@
+/* Import Cormorant Garamond Google Fonts bc Times New Roman ugly */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap");
+
+/* dark background, light text, our font everywhere */
+body {
+    background-color: #1d1e22;
+    color: #f7f7f7;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 18px;
+    margin: 0 24px;
+}
+
+/* light blue links, underline only when you hover */
+a {
+    color: #89CFF0;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* stops images from ever being wider than the screen */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.7em;
+    margin-top: 60px;
+}
+
+/* nav sits in the top right */
+.navigation {
+    text-align: right;
+    margin-top: 16px;
+    margin-bottom: 40px;
+}
+.nav-link {
+    margin-left: 34px;
+    font-size: 1.2em;
+}
+
+/* bold + underline on whatever page you're on so you know where you are */
+.current {
+    color: white;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* layout */
+
+/* stop text from stretching across the whole screen on big monitors */
+#content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* default bold headings looked too heavy with this font */
+h1, h2, h3 {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+h1 {
+    font-size: 2.6em;
+}
+
+/* homepage */
+
+/* cover sits centered above the title, kept small so it's not huge */
+#cover {
+    text-align: center;
+    margin-top: 30px;
+}
+#cover img {
+    width: 180px;
+}
+
+/* the recommended book title. big so it's the first thing you see */
+#result {
+    font-size: 1.8em;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 40px;
+    line-height: 1.4;
+}
+
+/* author + genre centered under the title */
+#details {
+    text-align: center;
+}
+#author {
+    font-style: italic;
+    font-size: 1.2em;
+}
+
+/* buttons don't use the page font on their own so force it */
+button {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5em;
+    font-weight: 500;
+    color: #f7f7f7;
+    background-color: transparent;
+    border: 1px solid #89CFF0;
+    border-radius: 4px;
+    padding: 12px 26px;
+    margin: 8px;
+    cursor: pointer;
+}
+
+/* button fills in blue when you hover over it */
+button:hover {
+    background-color: #89CFF0;
+    color: #1d1e22;
+}
+
+/* center the "I don't like ___" button */
+#dislike {
+    display: block;
+    margin: 24px auto;
+}
+
+/* staff picks */
+
+/* put each cover next to its text instead of on top */
+.book {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 48px;
+}
+.book img {
+    width: 180px;
+    flex-shrink: 0;
+}
+
+/* "by Author" line under each book title */
+.byline {
+    font-style: italic;
+    margin-top: -8px;
+}
+
+/* on phone there's no room side by side so cover goes on top */
+@media (max-width: 600px) {
+    .book {
+        flex-direction: column;
+    }
+}
+
+/* about */
+
+/* makes our headshots round */
+.headshot {
+    width: 200px;
+    border-radius: 50%;
+}
+
+/* libraries */
+
+/* map - gets rid of the border and lets it shrink on small screens */
+#content iframe {
+    border: 0;
+    width: 600px;
+    max-width: 100%;
+    height: 450px;
+}

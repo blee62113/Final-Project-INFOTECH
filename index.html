@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Book Recs</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Library recommendations">
+    <meta name="keywords" content="library, librarian, archivist">
+    <meta name="author" content="Julie K. Smitka, Mel Hardy, Beatrice Lee">
+</head>
+<body>
+    <nav class="navigation">
+        <a href="index.html" class="nav-link current">Home</a>
+        <a href="libraries.html" class="nav-link">Libraries</a>
+        <a href="picks.html" class="nav-link">Staff Picks</a>
+        <a href="about.html" class="nav-link">About</a>
+    </nav>
+
+    <main id="content">
+        <h1>BOOK REC GENERATOR</h1>
+
+        <p>For the indecisive parent, teacher, or student. Not into the genre? Click the button below for something new.</p>
+
+        <!-- book cover shows up once a book loads -->
+        <div id="cover"></div>
+
+        <!-- book title... clicking it opens the book on Open Library -->
+        <p id="result" aria-live="polite"><a id="book" href="#" target="_blank">Finding a book...</a></p>
+
+        <!-- author + genre go under the title -->
+        <div id="details">
+            <p id="author"></p>
+            <p id="genre"></p>
+        </div>
+
+        <!-- button to skip to a different genre -->
+        <p><button id="dislike" onclick="dislike()">I freakin hate this subject</button></p>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Julie K. Smitka, Mel Hardy, Beatrice Lee</p>
+    </footer>
+
+    <script>
+    // the genres were pulling from (these are Open Library's names for them)
+    let subjects = ["horror", "crime", "history", "romance", "science_fiction",
+                    "biography", "mystery", "fantasy", "thriller", "children", "drama"];
+
+    // "science_fiction" looks weird on the page, so these are the names people will actually see
+    let labels = {
+        horror: "horror", crime: "crime", history: "history", romance: "romance",
+        science_fiction: "sci fi", biography: "biography", mystery: "mystery",
+        fantasy: "fantasy", thriller: "thriller", children: "kids", drama: "drama"
+    };
+
+    // keeps track of the genre on screen so we don't repeat it
+    let currentSubject = "";
+
+    // grabs a random book from whatever genre we give it and puts it on the page
+    async function getBook(subject) {
+        currentSubject = subject;
+
+        try {
+            let url = `https://openlibrary.org/subjects/${subject}.json`;
+            let response = await fetch(url);        // ask Open Library and wait for an answer
+            let jsonData = await response.json();   // turn the answer into something JS can read
+
+            let books = jsonData.works;             // this is the actual list of books
+            let randomIndex = Math.floor(Math.random() * books.length);
+            let book = books[randomIndex];          // pick one at random
+
+            // cover - not every book has one, so only show it if it exists
+            let cover = document.getElementById("cover");
+            if (book.cover_id) {
+                cover.innerHTML = `<img src="https://covers.openlibrary.org/b/id/${book.cover_id}-M.jpg" alt="Cover of ${book.title}">`;
+            } else {
+                cover.innerHTML = "";
+            }
+
+            // title, linked to the book's Open Library page
+            document.getElementById("book").textContent = book.title;
+            document.getElementById("book").href = "https://openlibrary.org" + book.key;
+
+            // some books have more than one author, so we list them all with commas
+            let authorNames = book.authors.map(a => a.name).join(", ");
+            document.getElementById("author").textContent = "by " + (authorNames || "Unknown author");
+
+            document.getElementById("genre").textContent = "Genre: " + labels[subject];
+
+            // button updates to say which genre you're skipping
+            document.getElementById("dislike").textContent = "I freakin hate " + labels[subject];
+        } catch (error) {
+            // if Open Library is down or anything breaks, show a message instead of getting stuck on "Finding a book..."
+            document.getElementById("cover").innerHTML = "";
+            document.getElementById("book").textContent = "Sorry, we couldn't load a book right now.";
+            document.getElementById("book").href = "#";
+            document.getElementById("author").textContent = "";
+            document.getElementById("genre").textContent = "";
+            document.getElementById("dislike").textContent = "Try again";
+            console.log(error);   // so we can see what went wrong in the console
+        }
+    }
+
+    // picks a new genre... never the same one you just skipped, and loads a book from it
+    function dislike() {
+        let otherSubjects = subjects.filter(s => s !== currentSubject);
+        let randomIndex = Math.floor(Math.random() * otherSubjects.length);
+        getBook(otherSubjects[randomIndex]);
+    }
+
+    // load a book right away so the page isnt empty
+    dislike();
+    </script>
+</body>
+</html>
