@@ -71,12 +71,21 @@
             let randomIndex = Math.floor(Math.random() * books.length);
             let book = books[randomIndex];          // pick one at random
 
-            // cover - not every book has one, so only show it if it exists
+            // waits for book cover image (if there is one for the rec) to decode before the new rec displays; doesn't make page load faster but does give a smoother ux
             let cover = document.getElementById("cover");
             if (book.cover_id) {
-                cover.innerHTML = `<img src="https://covers.openlibrary.org/b/id/${book.cover_id}-M.jpg" alt="Cover of ${book.title}">`;
+                let img = new Image();
+                img.src = `https://covers.openlibrary.org/b/id/${book.cover_id}-M.jpg`;
+                img.alt = `Cover of ${book.title}`;
+
+                try {
+                    await img.decode(); // pauses async function until image decodes
+                    cover.replaceChildren(img);
+                } catch (error) {
+                    cover.replaceChildren = "";
+                }
             } else {
-                cover.innerHTML = "";
+                 cover.replaceChildren = "";
             }
 
             // title, linked to the book's Open Library page
@@ -93,7 +102,7 @@
             document.getElementById("dislike").textContent = "I freakin hate " + labels[subject];
         } catch (error) {
             // if Open Library is down or anything breaks, show a message instead of getting stuck on "Finding a book..."
-            document.getElementById("cover").innerHTML = "";
+            document.getElementById("cover").replaceChildren = "";
             document.getElementById("book").textContent = "Sorry, we couldn't load a book right now.";
             document.getElementById("book").href = "#";
             document.getElementById("author").textContent = "";
