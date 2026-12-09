@@ -82,10 +82,10 @@
                     await img.decode(); // pauses async function until image decodes
                     cover.replaceChildren(img);
                 } catch (error) {
-                    cover.replaceChildren = "";
+                    cover.replaceChildren();
                 }
             } else {
-                 cover.replaceChildren = "";
+                 cover.replaceChildren();
             }
 
             // title, linked to the book's Open Library page
@@ -102,7 +102,7 @@
             document.getElementById("dislike").textContent = "I freakin hate " + labels[subject];
         } catch (error) {
             // if Open Library is down or anything breaks, show a message instead of getting stuck on "Finding a book..."
-            document.getElementById("cover").replaceChildren = "";
+            document.getElementById("cover").replaceChildren();
             document.getElementById("book").textContent = "Sorry, we couldn't load a book right now.";
             document.getElementById("book").href = "#";
             document.getElementById("author").textContent = "";
