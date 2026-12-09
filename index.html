@@ -19,7 +19,7 @@
     </nav>
 
     <main id="content">
-        <h1>BOOK REC GENERATOR</h1>
+        <h1>WHAT DO I FREAKIN' READ</h1>
 
         <p>For the indecisive parent, teacher, or student. Not into the genre? Click the button below for something new.</p>
 
@@ -27,7 +27,7 @@
         <div id="cover"></div>
 
         <!-- book title... clicking it opens the book on Open Library -->
-        <p id="result" aria-live="polite"><a id="book" href="#" target="_blank">Finding a book...</a></p>
+         <p id="result"><a id="book" href="#" target="_blank">Finding a book...</a></p>
 
         <!-- author + genre go under the title -->
         <div id="details">
@@ -71,7 +71,7 @@
             let randomIndex = Math.floor(Math.random() * books.length);
             let book = books[randomIndex];          // pick one at random
 
-            // waits for book cover image (if there is one for the rec) to decode before the new rec displays; doesn't make page load faster but does give a smoother ux
+            // waits for book cover image (if there is one for the rec) to decode before the new rec displays. Doesn't make page load faster but does give a smoother ux
             let cover = document.getElementById("cover");
             if (book.cover_id) {
                 let img = new Image();
