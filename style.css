@@ -143,6 +143,12 @@ button:hover {
     margin-top: -8px;
 }
 
+#aidisc {top-border-color:white;
+         top-border-width: 2px;
+         top-padding: 5px;
+         top-margin: 5px;
+}
+
 /* on phone there's no room side by side so cover goes on top */
 @media (max-width: 600px) {
     .book {
