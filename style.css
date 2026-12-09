@@ -1,7 +1,6 @@
 /* Import Cormorant Garamond Google Fonts bc Times New Roman ugly */
 @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap");
 
-/* dark background, light text, our font everywhere */
 body {
     background-color: #1d1e22;
     color: #f7f7f7;
@@ -11,17 +10,17 @@ body {
     margin: 0 24px;
 }
 
-/* make links light blue */
+/* Make links diff color */
 a {
     color: #89CFF0;
     text-decoration: none;
 }
-/* underline when user hovers */
+/* Underline when user hovers */
 a:hover {
     text-decoration: underline;
 }
 
-/* stop images from being wider than the screen for phones */
+/* Stop images from being wider than the screen for phones */
 img {
     max-width: 100%;
     height: auto;
@@ -33,7 +32,7 @@ footer {
     margin-top: 60px;
 }
 
-/* nav bar on the top right */
+/* Nav bar top right */
 .navigation {
     text-align: right;
     margin-top: 16px;
@@ -44,7 +43,7 @@ footer {
     font-size: 1.2em;
 }
 
-/* bold and underline on whatever page user is on so they know where they are */
+/* Nav bar "current" */
 .current {
     color: white;
     font-weight: 600;
@@ -60,8 +59,8 @@ footer {
     margin: 0 auto;
 }
 
-/* default bold headings looked too heavy with this font */
-h1, h2, h3 {
+/* Headers */
+h1, h2 {
     font-weight: 500;
     letter-spacing: 0.02em;
 }
@@ -69,9 +68,9 @@ h1 {
     font-size: 2.6em;
 }
 
-/* homepage */
+/* HOMEPAGE */
 
-/* book cover centered above the title, keep small */
+/* Book cover above the title */
 #cover {
     text-align: center;
     margin-top: 30px;
@@ -80,16 +79,15 @@ h1 {
     width: 180px;
 }
 
-/* make recommended book title big */
+/* Recommended book */
 #result {
     font-size: 1.8em;
     font-weight: 500;
     text-align: center;
     margin-top: 40px;
-    line-height: 1.4;
 }
 
-/* author + genre centered under title */
+/* Author + genre details under the title */
 #details {
     text-align: center;
 }
@@ -98,7 +96,7 @@ h1 {
     font-size: 1.2em;
 }
 
-/* buttons don't use the page font on their own so reiterate */
+/* "I freakin' hate" button" */
 button {
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.5em;
@@ -106,13 +104,11 @@ button {
     color: #f7f7f7;
     background-color: transparent;
     border: 1px solid #89CFF0;
-    border-radius: 4px;
     padding: 12px 26px;
-    margin: 8px;
     cursor: pointer;
 }
 
-/* button fills in blue when user hovers over it */
+/* "I freakin' hate" button" */
 button:hover {
     background-color: #89CFF0;
     color: #1d1e22;
@@ -124,9 +120,19 @@ button:hover {
     margin: 24px auto;
 }
 
-/* staff picks */
+/* LIBRARIES */
 
-/* put book covers next to text instead of on top */
+/* From google maps. Remove border and shrink on small screens */
+#content iframe {
+    border: 0;
+    width: 600px;
+    max-width: 100%;
+    height: 450px;
+}
+
+/* STAFF PICKS */
+
+/* book covers next to text */
 .book {
     display: flex;
     gap: 24px;
@@ -144,7 +150,22 @@ button:hover {
     margin-top: -8px;
 }
 
-h2#aidisc {border-top-color:#f7f7f7;
+/* 600px or less covers phones, book covers adjusted into columns */
+@media (max-width: 600px) {
+    .book {
+        flex-direction: column;
+    }
+}
+
+/* ABOUT */
+
+/* makes our headshots round */
+.headshot {
+    width: 200px;
+    border-radius: 50%;
+}
+
+h2#aidisc {
          border-top: 2px solid #ddd;
          padding-top: 10px;
          margin-top: 10px;
@@ -154,28 +175,4 @@ h2#aidisc {border-top-color:#f7f7f7;
 #aidisc-text {
     font-size:0.9em;
     font-style: italic;
-}
-/* 600px or less covers phones, book covers adjusted into columns */
-@media (max-width: 600px) {
-    .book {
-        flex-direction: column;
-    }
-}
-
-/* about */
-
-/* makes our headshots round */
-.headshot {
-    width: 200px;
-    border-radius: 50%;
-}
-
-/* libraries */
-
-/* map - gets rid of the border and lets it shrink on small screens */
-#content iframe {
-    border: 0;
-    width: 600px;
-    max-width: 100%;
-    height: 450px;
 }
