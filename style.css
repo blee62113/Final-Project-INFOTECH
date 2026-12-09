@@ -11,16 +11,17 @@ body {
     margin: 0 24px;
 }
 
-/* light blue links, underline only when you hover */
+/* make links light blue */
 a {
     color: #89CFF0;
     text-decoration: none;
 }
+/* underline when user hovers */
 a:hover {
     text-decoration: underline;
 }
 
-/* stops images from ever being wider than the screen */
+/* stop images from being wider than the screen for phones */
 img {
     max-width: 100%;
     height: auto;
@@ -32,7 +33,7 @@ footer {
     margin-top: 60px;
 }
 
-/* nav sits in the top right */
+/* nav bar on the top right */
 .navigation {
     text-align: right;
     margin-top: 16px;
@@ -43,7 +44,7 @@ footer {
     font-size: 1.2em;
 }
 
-/* bold + underline on whatever page you're on so you know where you are */
+/* bold and underline on whatever page user is on so they know where they are */
 .current {
     color: white;
     font-weight: 600;
@@ -53,7 +54,7 @@ footer {
 
 /* layout */
 
-/* stop text from stretching across the whole screen on big monitors */
+/* stop text from stretching on big monitors */
 #content {
     max-width: 800px;
     margin: 0 auto;
@@ -70,7 +71,7 @@ h1 {
 
 /* homepage */
 
-/* cover sits centered above the title, kept small so it's not huge */
+/* book cover centered above the title, keep small */
 #cover {
     text-align: center;
     margin-top: 30px;
@@ -79,7 +80,7 @@ h1 {
     width: 180px;
 }
 
-/* the recommended book title. big so it's the first thing you see */
+/* make recommended book title big */
 #result {
     font-size: 1.8em;
     font-weight: 500;
@@ -88,7 +89,7 @@ h1 {
     line-height: 1.4;
 }
 
-/* author + genre centered under the title */
+/* author + genre centered under title */
 #details {
     text-align: center;
 }
@@ -97,7 +98,7 @@ h1 {
     font-size: 1.2em;
 }
 
-/* buttons don't use the page font on their own so force it */
+/* buttons don't use the page font on their own so reiterate */
 button {
     font-family: 'Cormorant Garamond', serif;
     font-size: 1.5em;
@@ -111,13 +112,13 @@ button {
     cursor: pointer;
 }
 
-/* button fills in blue when you hover over it */
+/* button fills in blue when user hovers over it */
 button:hover {
     background-color: #89CFF0;
     color: #1d1e22;
 }
 
-/* center the "I don't like ___" button */
+/* center the "I freakin' hate" button */
 #dislike {
     display: block;
     margin: 24px auto;
@@ -125,7 +126,7 @@ button:hover {
 
 /* staff picks */
 
-/* put each cover next to its text instead of on top */
+/* put book covers next to text instead of on top */
 .book {
     display: flex;
     gap: 24px;
@@ -137,19 +138,24 @@ button:hover {
     flex-shrink: 0;
 }
 
-/* "by Author" line under each book title */
+/* "by Author" line under book titles */
 .byline {
     font-style: italic;
     margin-top: -8px;
 }
 
 h2#aidisc {border-top-color:#f7f7f7;
-         border-top-width: 2px;
+         border-top: 2px solid #ddd;
          padding-top: 10px;
          margin-top: 10px;
+         font-style: italic;
+         font-size: 0.9em;
 }
-
-/* on phone there's no room side by side so cover goes on top */
+#aidisc-text {
+    font-size:0.9em;
+    font-style: italic;
+}
+/* 600px or less covers phones, book covers adjusted into columns */
 @media (max-width: 600px) {
     .book {
         flex-direction: column;
