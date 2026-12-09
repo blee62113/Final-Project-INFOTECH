@@ -143,10 +143,10 @@ button:hover {
     margin-top: -8px;
 }
 
-#aidisc {top-border-color:#f7f7f7;
-         top-border-width: 2px;
-         top-padding: 5px;
-         top-margin: 5px;
+h2#aidisc {border-top-color:#f7f7f7;
+         border-top-width: 2px;
+         padding-top: 10px;
+         margin-top: 10px;
 }
 
 /* on phone there's no room side by side so cover goes on top */
